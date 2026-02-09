@@ -1,0 +1,210 @@
+/* CSS VARIABLER - KUN FARVER, TYPOGRAFI OG FONT WEIGHTS */
+:root {
+    /* Farver */
+    --primary-color: #000000;
+    --secondary-color: #333;
+    --white: #ffffff;
+    --light-gray: #eee;
+
+    /* Typografi */
+    --font-family: "Inter", Arial, sans-serif;
+    --font-size-small: 13px;
+    --font-size-base: 16px;
+    --font-size-medium: 18px;
+    --font-size-large: 20px;
+    --font-size-xl: 24px;
+    --font-size-xxl: 28px;
+    --font-size-hero: 4.5rem;
+    --font-size-hero-tablet: 3rem;
+    --font-size-mobile: 2.5rem;
+
+    /* Font weights */
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+
+}
+
+/* Reset CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+}
+
+/* Header / Navigation */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px 7%;
+    /* Flex egenskaber */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index:1000;
+
+}
+
+header .brand {
+    font-size: var(--font-size-xxl);
+    font-weight: var(--font-weight-bold);
+    color: var(--primary-color);
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+/* Navigation */
+header .navbar ul {
+    list-style: none;
+    /* Flex egenskaber */
+    display: flex;
+    align-items: center;
+}
+
+header .navbar ul li {
+    position: relative;
+    margin: 0 20px;
+}
+
+header .navbar ul li a {
+    text-decoration: none;
+    font-size: var(--font-size-base);
+    padding: 15px 10px;
+    color: var(--primary-color);
+    display: block;
+    font-weight: var(--font-weight-medium);
+    transition: color 0.3s ease;
+}
+/* hover er at musen over linket så sker der noget */
+header .navbar ul li a:hover{
+color: var(--seconday-color);
+}
+
+.workshop-btn{
+    background-color: var(--primary-color);
+    color: var(--white);
+    /* margin er den yderste kant - padding er den indeste  */
+    padding:12px 24px;
+    /* 12px er top og bund 24 er højre og venstre */
+border: none;
+/* kanten rundt om */
+border-radius: 6px;
+/* bestemmer afrundet hjørnerne er */
+/* det css der står nederest vinder over det der står øverst */
+font-size: var(--font-size-base);
+font-weight: var(--font-weight-semibold);
+/* "var" er variabel */
+cursor: pointer;
+/* cursor er markør */
+transition: all 0.3s ease;
+/* animationen vare 0.3 milisekunder */
+text-decoration: none;
+display: inline-block;
+}
+
+.workshop-btn:hover{
+    background-color: var(--seconday-color);
+    transform: translateY(-2px);
+    box-shadow: 04px 12px rgba(0, 0, 0, 0.2);
+}
+
+#menu-bar{
+    display: none;
+}
+header label{
+    font-size: var();
+}
+
+.hero{
+    position: relative;
+    height: 100vh;
+    /* relativ units, er vh, rem, em, vw */
+    /* absolut units, er px, cm */
+    min-height: 600px;
+    margin-top: 80px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4),rgba(0, 0, 0, 0.4)), url("https://images.unsplash.com/photo-1563720223185-11003d516935?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content h1{
+    color: var(--white);
+    font-size: var(--font-size-hero);
+    font-weight: var(--font-weight-bold);
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+    letter-spacing: 2px;
+}
+/* media query er at man gerne vil style til en given størrele så det passer til enheden(kaldes også breakpoint) */
+
+/* mobil/tablet styling - kun ét css breakpoint(media query)*/
+@media(max-width:768px){
+    header{
+        padding: 20px;
+    }
+.brand{
+    font-size: var(--font-size-large);
+}
+header label{
+    display: block;
+}
+header .navbar{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    display: none;
+}
+
+header .navbar ul{
+    flex-direction: column;
+    align-items: stretch;
+}
+
+header .navbar ul li{
+    width: 100%;
+    margin: 0;
+}
+
+header .navbar ul li a{
+    font-size: var(--font-size-medium);
+    padding: 20px;
+    border-bottom: 1px solid var(--light-gray);
+    text-align: left;
+}
+nav .workshop-btn{
+padding: 10px 20px;
+font-size: var(--font-size-small);
+}
+/* show navbar when checkbox is checked + bølge ikonet tager fat i navbar classen i dette tilfælde og tager fat i alle elementer indeholdt i navbaren */
+#menu-bar:checked ~ .navbar{
+    display: block;
+}
+.hero{
+    margin-top: 70px;
+    height: 80vh;
+}
+.hero-content h1{
+font-size: var(--font-size-mobile);
+padding: 0 20px;
+}
+}
+/* specifity er hvor specifikt selektoerne er   */
+
